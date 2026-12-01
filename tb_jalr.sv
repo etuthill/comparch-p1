@@ -181,11 +181,12 @@ module tb_jalr;
         load_instr(0, enc_U(20'h00001, 5'd1, 7'b0110111)); // lui x1,0x1
         load_instr(1, enc_I(12'd17, 5'd1, 3'b000, 5'd1, 7'b0010011)); // addi x1,x1,17
 
-        // Base + immediate = 0x1015; JALR must clear bit zero 0x1014
+        // Base + immediate = 0x1015
+        //JALR has to clear bit zero 0x1014
         load_instr(2, enc_I(12'd4, 5'd1, 3'b000, 5'd5, 7'b1100111)); // jalr x5,4(x1)
         load_instr(3, enc_I(12'd99, 5'd0, 3'b000, 5'd6, 7'b0010011)); // skipped
         load_instr(4, enc_I(12'd99, 5'd0, 3'b000, 5'd6, 7'b0010011)); // skipped
-        load_instr(5, enc_I(12'd6, 5'd0, 3'b000, 5'd6, 7'b0010011)); // target: x6=6
+        load_instr(5, enc_I(12'd6, 5'd0, 3'b000, 5'd6, 7'b0010011)); // x6=6
         load_instr(6, enc_J(21'd0, 5'd0)); // jal x0,0
 
 
